@@ -1,0 +1,165 @@
+🔹 Problem: Find the largest element in an array
+
+Given an array of size n, find the maximum element.
+
+✅ Approach 1: Simple Linear Scan (Best & Most Common)
+Algorithm:
+
+Initialize a variable max with the first element of the array.
+
+Traverse the array from start to end.
+
+At each step, compare the current element with max.
+
+If current element > max, update max.
+
+After traversal, max will hold the largest element.
+
+Time Complexity:
+
+O(n) → We check every element once.
+
+Space Complexity: O(1) → Only one extra variable used.
+
+
+public class LargestElement {
+    public static int findLargest(int[] arr) {
+        int max = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+        }
+        return max;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 5, 99, 47};
+        System.out.println("Largest Element: " + findLargest(arr));
+    }
+}
+
+Dry Run:
+
+arr = [10, 25, 5, 99, 47]
+
+Start: max = 10
+
+Compare 25 → max = 25
+
+Compare 5 → max = 25
+
+Compare 99 → max = 99
+
+Compare 47 → max = 99
+
+✅ Output = 99
+
+✅ Approach 2: Sorting Based
+Algorithm:
+
+2.
+Sort the array in ascending order.
+
+Return the last element (it will be the largest).
+
+Time Complexity:
+
+Sorting takes O(n log n).
+
+Fetching last element is O(1).
+
+Total → O(n log n) (less efficient than Approach 1).
+
+Java Code:
+import java.util.Arrays;
+
+public class LargestElementSort {
+    public static int findLargest(int[] arr) {
+        Arrays.sort(arr);
+        return arr[arr.length - 1];
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 5, 99, 47};
+        System.out.println("Largest Element: " + findLargest(arr));
+    }
+}
+
+Dry Run:
+
+arr = [10, 25, 5, 99, 47]
+
+After sorting → [5, 10, 25, 47, 99]
+
+Last element = 99
+
+✅ Output = 99
+
+✅ Approach 3: Using Heap / Priority Queue (Good for k-largest problems)
+Algorithm:
+
+Insert all elements into a Max Heap.
+
+The root (top element) of the heap will be the largest.
+
+Extract the root.
+
+Time Complexity:
+
+Building heap → O(n).
+
+Extract max → O(1).
+
+Total → O(n) (slightly slower constants compared to Approach 1).
+
+
+import java.util.PriorityQueue;
+import java.util.Collections;
+
+public class LargestElementHeap {
+    public static int findLargest(int[] arr) {
+        PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+        for (int num : arr) {
+            maxHeap.add(num);
+        }
+        return maxHeap.peek();  // largest element
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 5, 99, 47};
+        System.out.println("Largest Element: " + findLargest(arr));
+    }
+}
+
+Dry Run:
+
+arr = [10, 25, 5, 99, 47]
+
+Insert into heap → MaxHeap = [99, 47, 25, 10, 5]
+
+Root = 99
+
+✅ Output = 99
+
+🔑 Pattern Recognition:
+
+This problem is part of the “Finding Extrema (max/min)” Pattern, which includes:
+
+Largest element
+
+Smallest element
+
+Second largest / smallest
+
+k-th largest / smallest
+
+Peak elements
+
+👉 The core idea is:
+
+Either scan linearly (O(n)) → best for single largest/smallest.
+
+Or use sorting/heap (O(n log n)) → when you need order or k-th largest.
+
+Or use divide & conquer (like tournament method) → used in some variations.
